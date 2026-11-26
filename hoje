@@ -1,0 +1,44 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+#define MAX 100
+
+typedef struct pilha {
+    float Vet[MAX];
+    int N;
+} Pilha;
+
+Pilha* cria(void) {
+    Pilha* p = malloc(sizeof(Pilha));
+
+    p->N = 0;
+
+    return p;
+}
+
+void push(Pilha* p, float v) {
+    if (p->N < MAX) {
+        p->Vet[p->N] = v;
+        p->N++;
+    } else {
+        printf("Pilha cheia!\n");
+    }
+}
+
+float pop(Pilha* p) {
+    if (p->N > 0) {
+        p->N--;
+        return p->Vet[p->N];
+    }
+
+    printf("Pilha vazia!\n");
+    return 0;
+}
+
+int vazia(Pilha* p) {
+    return p->N == 0;
+}
+
+void libera(Pilha* p) {
+    free(p);
+}
